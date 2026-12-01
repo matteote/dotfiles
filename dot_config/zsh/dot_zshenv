@@ -7,4 +7,10 @@ export VISUAL=nvim
 # AGENT_CMD before this file is sourced, or change the value here.
 export AGENT_CMD="${AGENT_CMD:-claude}"
 
+# Make Rust available to non-interactive shells too. Appended, so a toolchain
+# already on PATH (e.g. from a nix dev shell) wins; .zshrc moves it to the front
+# for interactive shells.
+typeset -U path
+[[ -d "$HOME/.cargo/bin" ]] && path+=("$HOME/.cargo/bin")
+
 [ -r "$ZDOTDIR/.zshenv.local" ] && . "$ZDOTDIR/.zshenv.local"
